@@ -9,7 +9,7 @@
         "test:unit": "c8 --reporter=lcov --reporter=text mocha --timeout=5000 test/unit/*",
         "test:integration": "mocha --timeout=20000 test/integration/*",
         "test": "npm run test:unit",
-        "lambda:zip": "zip -r /tmp/radioGong.zip node_modules/ package* *.js",
+        "lambda:zip": "node scripts/build-lambda-zip.js /tmp/radioGong.zip",
         "lambda:deploy": "npm run lambda:zip && aws lambda update-function-code --function-name radioGong --zip-file fileb:///tmp/radioGong.zip"
     },
     "repository": {
@@ -33,7 +33,6 @@
     "dependencies": {
         "ask-sdk-core": "^2.14.0",
         "ask-sdk-model": "^1.86.0",
-        "c8": "^12.0.0",
         "i18next": "^26.5.11",
         "i18next-sprintf-postprocessor": "^0.2.2",
         "node-fetch": "^3.3.2",
@@ -42,6 +41,7 @@
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "alexa-skill-test-framework": "^1.2.4",
+        "c8": "^12.0.0",
         "chai": "^6.3.0",
         "eslint": "^10.13.0",
         "globals": "^17.13.0",
