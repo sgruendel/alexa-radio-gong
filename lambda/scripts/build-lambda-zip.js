@@ -22,11 +22,13 @@ function run(command, args, cwd) {
 
 /** Build a Lambda zip with production dependencies only, leaving the local node_modules untouched. */
 export function buildLambdaZip(lambdaDirectory, zipFile) {
-    const stagingDirectory = mkdtempSync(join(tmpdir(), 'parliament-watch-lambda-'));
+    const stagingDirectory = mkdtempSync(join(tmpdir(), 'radio-gong-lambda-'));
     try {
-        const files = runtimeFiles(readdirSync(lambdaDirectory, { withFileTypes: true })
-            .filter((entry) => entry.isFile())
-            .map((entry) => entry.name));
+        const files = runtimeFiles(
+            readdirSync(lambdaDirectory, { withFileTypes: true })
+                .filter((entry) => entry.isFile())
+                .map((entry) => entry.name),
+        );
         for (const file of files) copyFileSync(join(lambdaDirectory, file), join(stagingDirectory, file));
 
         // Install with the project's npm settings (e.g. legacy-peer-deps), but keep them out of the zip.

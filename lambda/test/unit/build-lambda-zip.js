@@ -16,12 +16,6 @@ describe('Lambda zip build', function () {
                 'stations.json',
                 'README.md',
             ]),
-        ).to.deep.equal([
-            'api.js',
-            'index.js',
-            'package-lock.json',
-            'package.json',
-            'stations.json',
-        ]);
+        ).to.deep.equal(['api.js', 'index.js', 'package-lock.json', 'package.json', 'stations.json']);
     });
 });
